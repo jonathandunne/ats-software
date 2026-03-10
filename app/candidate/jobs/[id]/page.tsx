@@ -29,7 +29,7 @@ export default async function CandidateJobPage({ params, searchParams }: Candida
     },
   });
 
-  if (!job || job.status === "CLOSED") {
+  if (!job || job.status !== "OPEN") {
     notFound();
   }
 

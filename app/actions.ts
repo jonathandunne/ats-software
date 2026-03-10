@@ -56,6 +56,14 @@ export async function updateApplicationStage(formData: FormData) {
 
 export async function createApplication(formData: FormData) {
   const jobId = requireString(formData.get("jobId"), "Job");
+  const job = await prisma.job.findUnique({
+    where: { id: jobId },
+    select: { status: true },
+  });
+
+  if (!job || job.status !== JobStatus.OPEN) {
+    throw new Error("Applications are only allowed for open jobs.");
+  }
 
   await prisma.application.create({
     data: {
