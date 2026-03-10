@@ -14,6 +14,38 @@ function requireString(value: FormDataEntryValue | null, field: string) {
   return value.trim();
 }
 
+function requireEmail(value: FormDataEntryValue | null) {
+  const email = requireString(value, "Email");
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new Error("Email must be valid.");
+  }
+
+  return email;
+}
+
+function requireUrl(value: FormDataEntryValue | null, field: string) {
+  const url = requireString(value, field);
+
+  try {
+    new URL(url);
+  } catch {
+    throw new Error(`${field} must be a valid URL.`);
+  }
+
+  return url;
+}
+
+function requireEnumValue<T extends string>(value: FormDataEntryValue | null, field: string, options: readonly T[]) {
+  const parsed = requireString(value, field) as T;
+
+  if (!options.includes(parsed)) {
+    throw new Error(`${field} is invalid.`);
+  }
+
+  return parsed;
+}
+
 export async function upsertJob(formData: FormData) {
   const jobId = formData.get("jobId");
   const data = {
@@ -24,7 +56,7 @@ export async function upsertJob(formData: FormData) {
     salaryRange: requireString(formData.get("salaryRange"), "Salary range"),
     summary: requireString(formData.get("summary"), "Summary"),
     description: requireString(formData.get("description"), "Description"),
-    status: requireString(formData.get("status"), "Status") as JobStatus,
+    status: requireEnumValue(formData.get("status"), "Status", Object.values(JobStatus)),
   };
 
   if (typeof jobId === "string" && jobId) {
@@ -42,7 +74,7 @@ export async function upsertJob(formData: FormData) {
 
 export async function updateApplicationStage(formData: FormData) {
   const applicationId = requireString(formData.get("applicationId"), "Application");
-  const stage = requireString(formData.get("stage"), "Stage") as ApplicationStage;
+  const stage = requireEnumValue(formData.get("stage"), "Stage", Object.values(ApplicationStage));
   const jobId = requireString(formData.get("jobId"), "Job");
 
   await prisma.application.update({
@@ -69,8 +101,8 @@ export async function createApplication(formData: FormData) {
     data: {
       jobId,
       name: requireString(formData.get("name"), "Name"),
-      email: requireString(formData.get("email"), "Email"),
-      resumeUrl: requireString(formData.get("resumeUrl"), "Resume URL"),
+      email: requireEmail(formData.get("email")),
+      resumeUrl: requireUrl(formData.get("resumeUrl"), "Resume URL"),
       coverNote: requireString(formData.get("coverNote"), "Cover note"),
     },
   });
