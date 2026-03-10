@@ -19,7 +19,7 @@ const config: Config = {
         panel: "0 24px 48px -24px rgba(16, 24, 40, 0.28)",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "sans-serif"],
+        sans: ["ui-sans-serif", "system-ui", "sans-serif"],
       },
     },
   },

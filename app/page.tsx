@@ -3,13 +3,13 @@ import { ArrowRight, BriefcaseBusiness, UserRoundSearch } from "lucide-react";
 
 const entryPoints = [
   {
-    href: "/recruiter",
+    href: "/recruiter" as const,
     title: "Recruiter workspace",
     description: "Manage open roles, review applicants, and progress candidates through hiring stages.",
     icon: BriefcaseBusiness,
   },
   {
-    href: "/candidate",
+    href: "/candidate" as const,
     title: "Candidate portal",
     description: "Browse jobs, review role details, and submit applications in a few fields.",
     icon: UserRoundSearch,

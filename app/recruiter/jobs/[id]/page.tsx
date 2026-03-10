@@ -1,3 +1,4 @@
+import type { Route } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -17,7 +18,7 @@ const nav = [
   { href: "/recruiter", label: "Dashboard" },
   { href: "/recruiter/jobs/new", label: "New job" },
   { href: "/candidate", label: "Candidate portal" },
-];
+] satisfies Array<{ href: Route; label: string }>;
 
 export default async function JobApplicantsPage({ params }: JobApplicantsPageProps) {
   const { id } = await params;
@@ -34,6 +35,21 @@ export default async function JobApplicantsPage({ params }: JobApplicantsPagePro
     notFound();
   }
 
+  const pipelineSummary = [
+    {
+      label: "Applicants",
+      value: job.applications.length,
+    },
+    {
+      label: "In interview loop",
+      value: job.applications.filter((application) => application.stage === "INTERVIEW").length,
+    },
+    {
+      label: "Offers out",
+      value: job.applications.filter((application) => application.stage === "OFFER").length,
+    },
+  ];
+
   return (
     <AppFrame
       eyebrow="Recruiter workspace"
@@ -46,6 +62,15 @@ export default async function JobApplicantsPage({ params }: JobApplicantsPagePro
         </Link>
       }
     >
+      <section className="grid gap-4 sm:grid-cols-3">
+        {pipelineSummary.map((item) => (
+          <div key={item.label} className="panel p-5">
+            <p className="text-sm text-slate">{item.label}</p>
+            <p className="mt-3 text-3xl font-semibold tracking-tight">{item.value}</p>
+          </div>
+        ))}
+      </section>
+
       <section className="grid gap-6 lg:grid-cols-3">
         {applicationStages.map((stage) => {
           const applicants = job.applications.filter((application) => application.stage === stage);

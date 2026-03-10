@@ -1,3 +1,4 @@
+import type { Route } from "next";
 import { notFound } from "next/navigation";
 
 import { AppFrame } from "@/components/app-frame";
@@ -12,7 +13,7 @@ const nav = [
   { href: "/", label: "Entry" },
   { href: "/recruiter", label: "Dashboard" },
   { href: "/recruiter/jobs/new", label: "New job" },
-];
+] satisfies Array<{ href: Route; label: string }>;
 
 export default async function EditJobPage({ params }: EditJobPageProps) {
   const { id } = await params;

@@ -1,3 +1,4 @@
+import type { Route } from "next";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 
@@ -11,7 +12,7 @@ const nav = [
   { href: "/recruiter", label: "Dashboard" },
   { href: "/recruiter/jobs/new", label: "New job" },
   { href: "/candidate", label: "Candidate portal" },
-];
+] satisfies Array<{ href: Route; label: string }>;
 
 export default async function RecruiterPage() {
   const { jobs, applications, metrics } = await getRecruiterDashboardData();
@@ -55,6 +56,11 @@ export default async function RecruiterPage() {
             </div>
           </div>
           <div className="mt-6 space-y-4">
+            {jobs.length === 0 ? (
+              <div className="rounded-3xl border border-dashed border-black/10 p-6 text-sm text-slate">
+                No jobs yet. Create the first role to populate the recruiter dashboard and candidate board.
+              </div>
+            ) : null}
             {jobs.map((job) => (
               <div key={job.id} className="rounded-3xl border border-black/5 p-5">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -90,6 +96,11 @@ export default async function RecruiterPage() {
           <h2 className="text-2xl font-semibold tracking-tight">Recent applicants</h2>
           <p className="mt-1 text-sm text-slate">Latest seeded candidates across every role.</p>
           <div className="mt-6 space-y-4">
+            {applications.length === 0 ? (
+              <div className="rounded-3xl border border-dashed border-black/10 p-6 text-sm text-slate">
+                No applications yet. Candidate submissions will appear here and inside each role pipeline.
+              </div>
+            ) : null}
             {applications.map((application) => (
               <div key={application.id} className="rounded-3xl border border-black/5 p-5">
                 <div className="flex items-start justify-between gap-4">

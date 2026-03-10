@@ -9,7 +9,7 @@ const envExamplePath = join(root, ".env.example");
 const isWindows = process.platform === "win32";
 const prismaBin = join(root, "node_modules", ".bin", isWindows ? "prisma.cmd" : "prisma");
 const nextBin = join(root, "node_modules", ".bin", isWindows ? "next.cmd" : "next");
-const tsxBin = join(root, "node_modules", ".bin", isWindows ? "tsx.cmd" : "tsx");
+const nodeArgs = ["--import", "tsx"];
 
 function run(command: string, args: string[]) {
   const result = spawnSync(command, args, {
@@ -31,7 +31,7 @@ run(prismaBin, ["generate"]);
 
 if (!existsSync(prismaDbPath)) {
   run(prismaBin, ["db", "push", "--skip-generate"]);
-  run(tsxBin, ["prisma/seed.ts"]);
+  run(process.execPath, [...nodeArgs, "prisma/seed.ts"]);
 }
 
 const devServer = spawn(nextBin, ["dev"], {

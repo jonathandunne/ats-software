@@ -1,3 +1,4 @@
+import type { Route } from "next";
 import Link from "next/link";
 
 import { AppFrame } from "@/components/app-frame";
@@ -8,7 +9,7 @@ const nav = [
   { href: "/", label: "Entry" },
   { href: "/candidate", label: "Job board" },
   { href: "/recruiter", label: "Recruiter workspace" },
-];
+] satisfies Array<{ href: Route; label: string }>;
 
 export default async function CandidatePage() {
   const jobs = await getCandidateJobBoardData();
@@ -21,6 +22,15 @@ export default async function CandidatePage() {
       nav={nav}
     >
       <section className="grid gap-5 lg:grid-cols-2">
+        {jobs.length === 0 ? (
+          <article className="panel p-6 lg:col-span-2">
+            <p className="text-sm uppercase tracking-[0.3em] text-slate">No openings</p>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight">There are no open roles right now.</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate">
+              Recruiters can publish jobs from the workspace. Once a role is marked open, it will appear here automatically.
+            </p>
+          </article>
+        ) : null}
         {jobs.map((job) => (
           <article key={job.id} className="panel p-6">
             <div className="flex items-center justify-between gap-4">
