@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-sand text-ink antialiased;
+}
+
+a {
+  @apply transition-colors;
+}
+
+.app-shell {
+  @apply mx-auto min-h-screen max-w-7xl px-4 py-8 sm:px-6 lg:px-8;
+}
+
+.panel {
+  @apply rounded-3xl border border-black/5 bg-white shadow-panel;
+}
